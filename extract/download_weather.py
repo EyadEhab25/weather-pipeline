@@ -31,27 +31,28 @@ def fetch_city(city, latitude, longitude, start_date, end_date):
     return df
 
 
-all_tables = []
-failed = []
+def download_all(start_date, end_date):
+    """Download all cities for the date range and save a CSV."""
+    all_tables = []
+    failed = []
 
-for c in CITIES:
-    print("Downloading", c["city"], "...")
-    try:
-        df = fetch_city(c["city"], c["latitude"], c["longitude"],
-                        "2026-11-20", "2026-11-22")
-        all_tables.append(df)
-    except Exception as error:
-        print("  FAILED:", c["city"], "-", error)
-        failed.append(c["city"])
+    for c in CITIES:
+        print("Downloading", c["city"], "...")
+        try:
+            df = fetch_city(c["city"], c["latitude"], c["longitude"],
+                            start_date, end_date)
+            all_tables.append(df)
+        except Exception as error:
+            print("  FAILED:", c["city"], "-", error)
+            failed.append(c["city"])
 
-combined = pd.concat(all_tables, ignore_index=True)
-print(combined.groupby("city").size())
-print("Total rows:", len(combined))
+    if failed:
+        raise RuntimeError(f"Cities failed: {failed}")
 
-combined.to_csv("data/weather_all_cities.csv", index=False)
-print("Saved to data/weather_all_cities.csv")
+    combined = pd.concat(all_tables, ignore_index=True)
+    combined.to_csv("data/weather_all_cities.csv", index=False)
+    print("Saved", len(combined), "rows to data/weather_all_cities.csv")
 
-if failed:
-    print("Cities that failed:", failed)
-else:
-    print("All cities downloaded successfully")
+
+if __name__ == "__main__":
+    download_all("2026-11-20", "2026-11-22")
