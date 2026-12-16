@@ -77,4 +77,4 @@ st.bar_chart(rain)
 
 # 7. The raw table
 st.subheader("Daily data")
-st.dataframe(filtered, use_container_width=True)
+st.dataframe(filtered, width="stretch")
