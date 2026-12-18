@@ -1,5 +1,7 @@
 # Weather Analytics Pipeline
 
+[Dashboard](docs/dashboard_trends.png)
+
 An end-to-end data pipeline that downloads hourly weather data for 5 cities,
 stores it in PostgreSQL, summarizes it with SQL, and shows it in a dashboard.
 
